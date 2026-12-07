@@ -1,0 +1,8 @@
+# ferramentas locais
+.taste-skill/
+shots/
+assets/img/
+# cenário 3D: fontes pesadas ficam fora do site publicado (veja 3d/LEIA-ME.md)
+3d/build/
+3d/src/
+3d/render_*.png

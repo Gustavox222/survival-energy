@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; media-src 'self'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Survival Energy · Streetwear brasileiro · A Nova Ordem na América Latina</title>
+<meta name="description" content="Survival Energy, streetwear brasileiro de São Paulo desde 2019. Entre na favela em 3D, veja as peças da campanha Survival Dez e fale com a marca.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Survival Energy · Streetwear brasileiro">
+<meta property="og:description" content="Entre na favela em 3D e veja as peças da Survival nas ruas, na escadaria, no beco e na laje.">
+<meta property="og:site_name" content="Survival Energy">
+<meta property="og:url" content="https://gustavox222.github.io/survival-energy/">
+<meta property="og:image" content="https://gustavox222.github.io/survival-energy/share.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Favela em 3D com o título Streetwear brasileiro com instinto de sobrevivência e o logo da Survival">
+<link rel="canonical" href="https://gustavox222.github.io/survival-energy/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20261207i">
+<link rel="stylesheet" href="assets/moments/photo-chapters/moment.css">
+<script src="js/boot.js?v=20261207i"></script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Survival Energy","slogan":"A Nova Ordem na América Latina.","description":"Marca brasileira de streetwear de São Paulo.","email":"contato@survival.energy","telephone":"+55 11 99545-3475","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/survivalenergy/","https://www.facebook.com/survivalenergy","https://x.com/survivalenergy","https://www.survivalenergy.com.br"]}</script>
+</head>
+<body>
+<!-- Survival Energy · site institucional (tasteskill, página de produto, outra marca).
+     Telas a 1440x900: hero 3D (favela feita no Blender, three.js), manifesto, peças, lookbook, comunidade,
+     linha do tempo (momento sorteado: photo-chapters, 3 capítulos, 3 telas), onde comprar e o fechamento
+     com contato e rodapé. Paleta do logo (preto e branco) com o amarelo-ácido dos lambe-lambes do cenário.
+     Divisão das colunas: linha da esquerda e a coluna 7 (x 732 a 1440). Um botão principal (amarelo) e um secundário (contorno). -->
+<header class="nav" data-nav>
+  <div class="nav__in wrap">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#topo" aria-label="Survival Energy, início">
+      <span class="logo-onca" aria-hidden="true"></span>
+      <span class="logo-word" aria-hidden="true"></span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#pecas">Peças</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#comunidade">Comunidade</a>
+      <a href="#historia">História</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn--acid nav__cta" href="https://www.survivalenergy.com.br" rel="noopener" target="_blank">Abrir a loja</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+      <span class="sr">Abrir menu</span><span class="nav__burger" aria-hidden="true"></span>
+    </button>
+  </div>
+
+<div class="menu" id="menu" hidden data-menu>
+  <div class="menu__in">
+    <button class="menu__close" type="button" data-menu-close><span class="sr">Fechar menu</span><span aria-hidden="true">×</span></button>
+    <nav aria-label="Menu">
+      <a href="#pecas" data-menu-link>Peças</a>
+      <a href="#lookbook" data-menu-link>Lookbook</a>
+      <a href="#comunidade" data-menu-link>Comunidade</a>
+      <a href="#historia" data-menu-link>História</a>
+      <a href="#comprar" data-menu-link>Onde comprar</a>
+      <a href="#contato" data-menu-link>Contato</a>
+    </nav>
+    <a class="btn btn--acid" href="https://www.survivalenergy.com.br" rel="noopener" target="_blank">Abrir a loja</a>
+  </div>
+</div>
+</header>
+
+<main id="conteudo">
+
+<!-- 1 · HERO: a favela em 3D (a imagem fica até o cenário carregar; sem placa de vídeo, carrega no clique) -->
+<section class="hero" id="topo" data-enter data-stage aria-labelledby="hero-title">
+  <picture class="hero__poster layer">
+    <source media="(max-aspect-ratio: 4/5)" srcset="img/hero/favela-m-720.webp 720w, img/hero/favela-m-1080.webp 1080w" sizes="100vw" width="720" height="1280">
+    <img src="img/hero/favela-1920.webp" srcset="img/hero/favela-1280.webp 1280w, img/hero/favela-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Favela em 3D no fim de tarde: casas de tijolo empilhadas no morro, caixas-d'água azuis, fios e pipas no céu" fetchpriority="high" decoding="async">
+  </picture>
+  <!-- o cenário 3D: fica escondido até carregar e então toma o lugar da imagem (uma camada de fundo por vez) -->
+  <canvas class="hero__canvas layer" data-canvas aria-hidden="true" hidden></canvas>
+  <div class="wrap hero__wrap">
+    <div class="hero-text hero__copy">
+      <p class="kicker">Survival Energy · SP · desde 2019</p>
+      <h1 class="hero__title" id="hero-title" data-split>Streetwear brasileiro com instinto de sobrevivência</h1>
+      <p class="hero__lead">Entre na favela em 3D: as peças estão na arara da rua, nos lambe-lambes da escadaria, no varal do beco e na laje.</p>
+      <div class="hero__actions">
+        <button class="btn btn--acid" type="button" data-tour-start>Entrar na favela</button>
+        <a class="btn btn--ghost" href="#pecas">Ver as peças</a>
+      </div>
+      <p class="hero__note">Tour em 3D com 4 paradas. Arraste para olhar em volta.</p>
+      <p class="hero__load" data-load hidden>Carregando a favela <span data-load-pct>0%</span></p>
+    </div>
+  </div>
+
+  <!-- tour (fica por cima de tudo enquanto a câmera anda pela favela) -->
+  <div class="tour" data-tour hidden role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div class="hero__hots" data-hotspots></div>
+    <div class="tour__top">
+      <p class="tour__count" data-tour-count>1 / 4</p>
+      <ol class="tour__dots" aria-label="Paradas do tour">
+        <li><button type="button" data-tour-dot><span class="sr">Parada 1: rua</span></button></li>
+        <li><button type="button" data-tour-dot><span class="sr">Parada 2: escadaria</span></button></li>
+        <li><button type="button" data-tour-dot><span class="sr">Parada 3: beco</span></button></li>
+        <li><button type="button" data-tour-dot><span class="sr">Parada 4: laje</span></button></li>
+      </ol>
+      <button class="tour__exit" type="button" data-tour-exit><span class="tour__exit-lg">Sair do tour</span><span class="tour__exit-sm">Sair</span> <span aria-hidden="true">×</span></button>
+    </div>
+    <p class="tour__hint" data-tour-hint hidden>Arraste para olhar em volta</p>
+    <div class="tour__panel">
+      <h2 class="tour__title" id="tour-title" tabindex="-1" data-tour-title>Rua</h2>
+      <p class="tour__text" data-tour-text></p>
+      <div class="tour__nav">
+        <button class="btn btn--ghost" type="button" data-tour-prev><span class="tour__prev-lg">Parada anterior</span><span class="tour__prev-sm">Voltar</span></button>
+        <button class="btn btn--acid" type="button" data-tour-next>Próxima parada</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · MANIFESTO -->
+<section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+  <div class="wrap split">
+    <div class="split__text">
+      <h2 id="manifesto-title" class="h2">Roupas com os códigos de onde a Survival nasceu</h2>
+      <p class="manifesto__big">A marca leva para o mundo a cultura, o jeito e as emoções da região onde foi criada. Mais do que roupa, uma plataforma de expressão.</p>
+      <ol class="pillars split__end">
+        <li>Agilidade</li>
+        <li>Adaptação</li>
+        <li>Resiliência</li>
+        <li>Criatividade</li>
+      </ol>
+    </div>
+    <figure class="split__pic frame">
+      <img src="img/look/cover-960.webp" srcset="img/look/cover-960.webp 960w, img/look/cover-1600.webp 1600w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 62vw" width="1600" height="1174" alt="Modelo da campanha com a camiseta coral degradê com a onça e o nome Survival" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
+
+<!-- 3 · PEÇAS -->
+<section class="pecas" id="pecas" aria-labelledby="pecas-title">
+  <div class="wrap">
+    <h2 id="pecas-title" class="h2">Peças Survival nas ruas e nas lojas</h2>
+    <p class="lead">Preços na The Game Collective em 7 de dezembro de 2026. As camisetas da campanha estão no lookbook, logo abaixo.</p>
+    <ul class="cards" role="list">
+      <li class="card" data-piece="regata-frente">
+        <div class="card__media">
+          <img class="card__img" src="img/pecas/regata-frente-520.webp" srcset="img/pecas/regata-frente-520.webp 520w, img/pecas/regata-frente-1000.webp 1000w" sizes="(max-width: 639px) 92vw, 31vw" width="1000" height="1379" alt="Regata Survival dupla face furada, frente com Jesus, número 55 e Survival em vermelho" loading="lazy" decoding="async">
+          <img class="card__img card__img--alt" src="img/pecas/regata-modelo-520.webp" width="520" height="785" alt="" loading="lazy" decoding="async">
+          <span class="tag tag--red">Esgotada</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Regata Survival Dupla Face Furada</h3>
+          <p class="card__price">R$ 369,99 <small>na The Game Collective</small></p>
+          <div class="card__actions">
+            <button class="btn btn--acid" type="button" data-open-piece="regata-frente">Ver detalhes</button>
+            <a class="link" href="https://thegamecollective.com.br/products/regata-survival-dupla-face-furada" rel="noopener" target="_blank">Abrir na TGC</a>
+          </div>
+        </div>
+      </li>
+      <li class="card" data-piece="shorts">
+        <div class="card__media">
+          <img class="card__img" src="img/pecas/shorts-520.webp" srcset="img/pecas/shorts-520.webp 520w, img/pecas/shorts-1000.webp 1000w" sizes="(max-width: 639px) 92vw, 31vw" width="1000" height="981" alt="Shorts de sarja preto com a onça e o nome Survival bordados na perna" loading="lazy" decoding="async">
+          <img class="card__img card__img--alt" src="img/pecas/shorts-modelo-520.webp" width="520" height="792" alt="" loading="lazy" decoding="async">
+          <span class="tag">Só tamanho 46</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Shorts Sarja Survival Logo Preta</h3>
+          <p class="card__price">R$ 269,99 <small>na The Game Collective</small></p>
+          <div class="card__actions">
+            <button class="btn btn--acid" type="button" data-open-piece="shorts">Ver detalhes</button>
+            <a class="link" href="https://thegamecollective.com.br/products/shorts-sarja-survival-logo-preta" rel="noopener" target="_blank">Abrir na TGC</a>
+          </div>
+        </div>
+      </li>
+      <li class="card" data-piece="meias">
+        <div class="card__media">
+          <img class="card__img" src="img/pecas/meias-520.webp" srcset="img/pecas/meias-520.webp 520w, img/pecas/meias-1000.webp 992w" sizes="(max-width: 639px) 92vw, 31vw" width="992" height="1152" alt="Par de meias brancas com o logo Survival em spray" loading="lazy" decoding="async">
+          <img class="card__img card__img--alt" src="img/pecas/meias-modelo-520.webp" width="520" height="784" alt="" loading="lazy" decoding="async">
+          <span class="tag tag--red">Esgotado</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Survival Spray Logo Pack, 2 pares de meias</h3>
+          <p class="card__price">R$ 109,99 <small>na The Game Collective</small></p>
+          <div class="card__actions">
+            <button class="btn btn--acid" type="button" data-open-piece="meias">Ver detalhes</button>
+            <a class="link" href="https://thegamecollective.com.br/products/survival-spray-logo-pack" rel="noopener" target="_blank">Abrir na TGC</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 · LOOKBOOK: as 12 camisetas da campanha, cada foto abre a peça -->
+<section class="look" id="lookbook" aria-labelledby="look-title">
+  <div class="wrap">
+    <h2 id="look-title" class="h2">Lookbook Survival Dez</h2>
+    <p class="lead">Campanha de dezembro de 2025, com fotos publicadas pela The Game Collective.</p>
+    <ol class="wall" role="list">
+      <li><button type="button" class="look__btn" data-open-piece="tee-onca-degrade"><img src="img/look/SITE_33-480.webp" srcset="img/look/SITE_33-480.webp 480w, img/look/SITE_33-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta coral degradê com a onça, olhando para baixo" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Onça degradê</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-onca-preta"><img src="img/look/SITE_10-480.webp" srcset="img/look/SITE_10-480.webp 480w, img/look/SITE_10-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta preta com a onça e calça jeans clara" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Onça preta</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-azul"><img src="img/look/SITE_12-480.webp" srcset="img/look/SITE_12-480.webp 480w, img/look/SITE_12-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta azul com estampa de anúncio Survival" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Azul Nova Ordem</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-mapa-branca"><img src="img/look/SITE_15-480.webp" srcset="img/look/SITE_15-480.webp 480w, img/look/SITE_15-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta branca com mapa e o nome Survival" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Mapa branca</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-foto"><img src="img/look/SITE_19-480.webp" srcset="img/look/SITE_19-480.webp 480w, img/look/SITE_19-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta preta com foto em preto e branco" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Foto</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-palhaco"><img src="img/look/SITE_22-480.webp" srcset="img/look/SITE_22-480.webp 480w, img/look/SITE_22-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta branca com palhaço" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Palhaço</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-amarela"><img src="img/look/SITE_23-480.webp" srcset="img/look/SITE_23-480.webp 480w, img/look/SITE_23-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta amarela com estampa Survival em verde" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Amarela Nova Ordem</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-55"><img src="img/look/SITE_24-480.webp" srcset="img/look/SITE_24-480.webp 480w, img/look/SITE_24-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo com a mão na cabeça, de camiseta preta +55" loading="lazy" decoding="async"><span class="sr">Ver a camiseta +55</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-guadalupe"><img src="img/look/SITE_25-480.webp" srcset="img/look/SITE_25-480.webp 480w, img/look/SITE_25-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta preta com Nossa Senhora de Guadalupe" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Guadalupe</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-costas"><img src="img/look/SITE_26-480.webp" srcset="img/look/SITE_26-480.webp 480w, img/look/SITE_26-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de costas, mãos na cabeça, com Survival em letra cursiva na camiseta" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Logo nas costas</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="conjunto-preto"><img src="img/look/SITE_27-480.webp" srcset="img/look/SITE_27-480.webp 480w, img/look/SITE_27-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta e bermuda pretas com o logo Survival" loading="lazy" decoding="async"><span class="sr">Ver a camiseta e a bermuda</span></button></li>
+      <li><button type="button" class="look__btn" data-open-piece="tee-mapa"><img src="img/look/SITE_9-480.webp" srcset="img/look/SITE_9-480.webp 480w, img/look/SITE_9-849.webp 849w" sizes="(max-width: 639px) 44vw, (max-width: 1023px) 25vw, 16vw" width="849" height="1280" alt="Modelo de camiseta preta com mapa e A Nova Ordem na América Latina" loading="lazy" decoding="async"><span class="sr">Ver a camiseta Mapa preta</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · COMUNIDADE -->
+<section class="comunidade" id="comunidade" aria-labelledby="comunidade-title">
+  <div class="wrap split">
+    <div class="split__text">
+      <h2 id="comunidade-title" class="h2">A comunidade Survival cresceu nos encontros</h2>
+      <p>Em encontros que viraram referência, a Survival distribuiu peças de graça para membros ou vendeu a preços acessíveis. A ideia: pertencer não depende de poder de compra, e sim de valores em comum.</p>
+      <div class="split__end">
+        <p class="stat"><strong>74,7 mil</strong> seguidores no Instagram @survivalenergy</p>
+        <a class="btn btn--acid" href="https://www.instagram.com/survivalenergy/" rel="noopener" target="_blank">Seguir no Instagram</a>
+      </div>
+    </div>
+    <figure class="split__pic frame">
+      <img src="img/foto/photo-f161895718-640.webp" sizes="(max-width: 639px) 92vw, 44vw" width="640" height="857" alt="Pipas coloridas de papel de seda com rabiolas no chão de concreto" loading="lazy" decoding="async" data-source="stand-in">
+    </figure>
+  </div>
+</section>
+
+<!-- 6 · HISTÓRIA: momento photo-chapters (references/moments.md). moment.js deixa a seção com 3 telas -->
+<section class="historia" id="historia" data-moment="photo-chapters" aria-labelledby="historia-title">
+  <div class="wrap mo-ph">
+    <div class="mo-ph__head"><h2 id="historia-title" class="h2">História da Survival</h2><p>De um moletom em 2019 à campanha Survival Dez, em três capítulos.</p><a class="link historia__link" href="#comprar">Ver onde comprar</a></div>
+    <ol class="mo-ph__list">
+      <li class="mo-ph__ch">
+        <figure class="mo-ph__pic"><img src="img/foto/photo-f28812440-1280.webp" srcset="img/foto/photo-f28812440-640.webp 640w, img/foto/photo-f28812440-1280.webp 1280w" sizes="(max-width: 639px) 160vw, 100vw" width="1280" height="938" alt="Favela de casas vermelhas diante de prédios altos em São Paulo" loading="lazy" decoding="async" data-source="stand-in"></figure>
+        <h3>2019 · O primeiro moletom</h3>
+        <p>Aos 18 anos, o criador da marca cita o punk dos anos 70 e 80 e o hip-hop das ruas. O primeiro drop trouxe um raio nas costas.</p>
+      </li>
+      <li class="mo-ph__ch">
+        <figure class="mo-ph__pic"><img src="img/foto/photo-f92592254-1280.webp" srcset="img/foto/photo-f92592254-640.webp 640w, img/foto/photo-f92592254-1280.webp 1280w" sizes="(max-width: 639px) 160vw, 100vw" width="1280" height="857" alt="Mar de casas de tijolo de uma favela de São Paulo ao pôr do sol, com prédios no horizonte" loading="lazy" decoding="async" data-source="stand-in"></figure>
+        <h3>2021 a 2024 · A empresa em São Paulo</h3>
+        <p>A Survival Energy Brasil é registrada na capital paulista. Em 2024, os drops ganham acesso antecipado para quem se inscreve antes.</p>
+      </li>
+      <li class="mo-ph__ch">
+        <figure class="mo-ph__pic"><img src="img/foto/photo-f142138308-1280.webp" srcset="img/foto/photo-f142138308-640.webp 640w, img/foto/photo-f142138308-1280.webp 1280w" sizes="(max-width: 639px) 160vw, 100vw" width="1280" height="850" alt="Casas de tijolo aparente empilhadas no morro, com um beco subindo entre elas" loading="lazy" decoding="async" data-source="stand-in"></figure>
+        <h3>2025 · Futebol, moda e Survival Dez</h3>
+        <p>A revista nss sports põe a Survival entre cinco marcas de futebol e moda. Em dezembro, a campanha Survival Dez chega à The Game Collective.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 · ONDE COMPRAR -->
+<section class="comprar" id="comprar" aria-labelledby="comprar-title">
+  <img class="layer" src="img/foto/photo-f142526623-1280.webp" srcset="img/foto/photo-f142526623-640.webp 640w, img/foto/photo-f142526623-1280.webp 1280w" sizes="(max-width: 639px) 1600px, 100vw" width="1280" height="724" alt="" aria-hidden="true" loading="lazy" decoding="async" data-source="stand-in">
+  <div class="wrap">
+    <h2 id="comprar-title" class="h2">Onde comprar Survival</h2>
+    <p class="lead">Duas lojas online vendem a marca.</p>
+    <ul class="shops" role="list">
+      <li class="shop">
+        <p class="shop__kind">survivalenergy.com.br</p>
+        <h3 class="shop__name">Loja oficial Survival</h3>
+        <p>Os drops novos abrem aqui primeiro. Quem deixa o e-mail na loja recebe o aviso antes.</p>
+        <a class="btn btn--acid" href="https://www.survivalenergy.com.br" rel="noopener" target="_blank">Abrir a loja</a>
+      </li>
+      <li class="shop">
+        <p class="shop__kind">Revenda em Campinas</p>
+        <h3 class="shop__name">Survival na The Game Collective</h3>
+        <p>Regata, shorts e meias da Survival na coleção da loja de Campinas, com venda online.</p>
+        <a class="btn btn--ghost" href="https://thegamecollective.com.br/collections/survival" rel="noopener" target="_blank">Ver a coleção na TGC</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- 8 · FECHAMENTO: contato da marca e rodapé numa tela só -->
+<footer class="closing" id="contato" aria-labelledby="contato-title">
+  <div class="wrap">
+    <div class="closing__cta">
+      <h2 id="contato-title" class="h2">Contato da Survival Energy</h2>
+      <div class="closing__grid">
+        <dl class="contacts">
+          <div><dt>E-mail</dt><dd><a href="mailto:contato@survival.energy">contato@<wbr>survival.energy</a></dd></div>
+          <div><dt>Telefone e WhatsApp</dt><dd><a href="tel:+5511995453475">(11) 99545-3475</a></dd></div>
+        </dl>
+        <div class="closing__social">
+          <p class="closing__label">Redes sociais</p>
+          <ul class="social" role="list">
+            <li><a href="https://www.instagram.com/survivalenergy/" rel="noopener" target="_blank"><img class="ic" src="img/redes/instagram.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>Instagram</span><small>@survivalenergy</small></a></li>
+            <li><a href="https://www.facebook.com/survivalenergy" rel="noopener" target="_blank"><img class="ic" src="img/redes/facebook.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>Facebook</span><small>/survivalenergy</small></a></li>
+            <li><a href="https://x.com/survivalenergy" rel="noopener" target="_blank"><img class="ic" src="img/redes/x.svg" alt="" width="31" height="32" loading="lazy" decoding="async"><span>X</span><small>@survivalenergy</small></a></li>
+            <li><a href="https://wa.me/5511995453475" rel="noopener" target="_blank"><img class="ic" src="img/redes/whatsapp.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>WhatsApp</span><small>(11) 99545-3475</small></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <span class="foot__word logo-word" role="img" aria-label="Survival"></span>
+      <div class="foot__base">
+        <p class="foot__motto">A Nova Ordem na América Latina.</p>
+        <div class="foot__legal">
+          <p>© 2026 Survival Energy · São Paulo, SP<span class="foot__sep" aria-hidden="true"> · </span><a href="politica-privacidade.html">Política de privacidade</a></p>
+          <p><a href="credits.html">Créditos: fotos de Survival, The Game Collective e Wikimedia Commons; texturas ambientCG; ícones SVG Logos</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="piece" data-dialog aria-labelledby="piece-title">
+  <div class="piece__in">
+    <button class="piece__close" type="button" data-dialog-close><span class="sr">Fechar</span><span aria-hidden="true">×</span></button>
+    <div class="piece__media"><img data-piece-img src="data:," alt="" width="849" height="1280"></div>
+    <div class="piece__body">
+      <p class="kicker" data-piece-kicker></p>
+      <h2 class="piece__title" id="piece-title" data-piece-title></h2>
+      <p class="piece__price" data-piece-price></p>
+      <p class="piece__text" data-piece-text></p>
+      <div class="piece__actions">
+        <a class="btn btn--acid" data-piece-link href="https://www.survivalenergy.com.br" rel="noopener" target="_blank">Abrir a loja</a>
+        <button class="btn btn--ghost" type="button" data-dialog-close>Voltar</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/motion.js" defer></script>
+<script src="js/data.js?v=20261207i" defer></script>
+<script src="js/main.js?v=20261207i" defer></script>
+<script src="js/favela3d.min.js?v=20261207i" defer></script>
+<script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>

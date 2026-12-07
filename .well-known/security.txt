@@ -1,0 +1,8 @@
+# Site institucional Survival Energy
+# Encontrou uma falha? Avise de forma privada pelo link abaixo (GitHub Security Advisories) ou pelo e-mail da marca.
+Contact: https://github.com/Gustavox222/survival-energy/security/advisories/new
+Contact: mailto:contato@survival.energy
+Expires: 2027-12-07T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://gustavox222.github.io/survival-energy/.well-known/security.txt
+Policy: https://gustavox222.github.io/survival-energy/politica-privacidade.html
