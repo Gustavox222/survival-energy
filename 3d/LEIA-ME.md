@@ -10,7 +10,7 @@ O site usa só dois arquivos daqui: `models/favela.glb` (cenário comprimido, ~5
 3. **Blender 5.3**: `blender -b --factory-startup -P 3d/favela.py` gera `3d/build/favela.raw.glb` (~22 MB, com a
    oclusão de ambiente calculada no Cycles e gravada nas cores dos vértices) e `models/favela.json`.
    Com `-- render` também renderiza prévias em Cycles (`-- quick` mais rápidas, `-- stops` uma por parada).
-4. **Compressão**: `npx gltfpack@1.3 -i 3d/build/favela.raw.glb -o models/favela.glb -cc -kn -km -vp 15 -vt 16`.
+4. **Compressão**: `npx gltfpack@1.3 -i 3d/build/favela.raw.glb -o models/favela.glb -cc -kn -km -vpf -vt 16`.
 5. **Código do 3D**: `js/src/favela3d.js` → `npx esbuild js/src/favela3d.js --bundle --minify --format=iife --target=es2020 --outfile=js/favela3d.min.js`
    (com `three@0.187` instalado). Depois troque o `?v=` em `index.html` e a constante `VERSION` em `js/src/favela3d.js`.
 

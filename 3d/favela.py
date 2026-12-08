@@ -659,8 +659,10 @@ for h in HOUSES:
     x0, y0, x1, y1 = h['r']
     if abs(y0 - STREET[3]) < 0.1 and h['n'] >= 2 and R.random() < 0.5 and not h['meta'].get('shop'):
         row = R.choice([(1040, 390, 1660, 610), (1030, 610, 1740, 815), (1050, 830, 1560, 1020)])
-        w = min(x1 - x0 - 0.6, 3.4)
-        wall_quad('Decals', '-y', ((x0 + x1) / 2, y0, h['base'] + 2.8 * (h['n'] - 1) + 1.3), w, w * (row[3] - row[1]) / (row[2] - row[0]), px2uv(*row), WHITE, off=0.035)
+        # in the band between the top floor's windows (they end 2.08 m up) and the slab: never over a window
+        asp = (row[3] - row[1]) / (row[2] - row[0])
+        w = min(x1 - x0 - 0.6, 3.4, 0.55 / asp)
+        wall_quad('Decals', '-y', ((x0 + x1) / 2, y0, h['base'] + 2.8 * (h['n'] - 1) + 2.40), w, w * asp, px2uv(*row), WHITE, off=0.035)
 # tags at stairs level
 tags = [(1060, 1060, 1560, 1215), (1090, 1250, 1660, 1355), (1110, 1390, 1800, 1505)]
 for k, yy in enumerate((19.0, 24.5, 31.0, 36.0)):
@@ -843,7 +845,8 @@ for k in range(7):
 # ---------------------------------------------------------------- camera stops & paths (Blender coords)
 L = LAND_Z
 STOPS = [
-    {'id': 'rua', 'cam': (-12.9, -6.3, 1.62), 'look': (-5.6, -1.9, 3.1)},
+    # close to the rack on wide screens; a phone steps back so the four tees still fit across
+    {'id': 'rua', 'cam': (-9.6, -6.0, 1.62), 'look': (-7.6, -2.3, 1.95), 'cam_p': (-11.6, -6.5, 1.62), 'look_p': (-6.3, -2.1, 2.7)},
     {'id': 'escadaria', 'cam': (-0.75, 4.0, stairs_z(4.0) + 1.62), 'look': (1.5, 9.6, stairs_z(9.6) + 1.05)},
     {'id': 'beco', 'cam': (-2.1, 14.0, L + 0.18 + 1.62), 'look': (-12.0, 14.0, L + 0.18 + 4.82)},
     {'id': 'laje', 'cam': (-23.9, 41.6, LT + 1.66), 'look': (-25.2, 22.0, LT - 1.4), 'cam_p': (-24.0, 43.2, LT + 1.7), 'look_p': (-24.6, 22.0, LT - 2.4)},
@@ -855,7 +858,7 @@ for s in STOPS:
 def P(x, y, z): return T((x, y, z))
 DATA['paths'] = [
     # rua -> escadaria
-    [P(-12.9, -6.3, 1.62), P(-9.0, -6.2, 1.62), P(-3.0, -5.0, 1.62), P(-0.4, -2.6, 1.78), P(-0.5, 0.6, stairs_z(0.6) + 1.62), P(-0.75, 4.0, stairs_z(4.0) + 1.62)],
+    [P(-9.6, -6.0, 1.62), P(-6.2, -5.7, 1.62), P(-3.0, -5.0, 1.62), P(-0.4, -2.6, 1.78), P(-0.5, 0.6, stairs_z(0.6) + 1.62), P(-0.75, 4.0, stairs_z(4.0) + 1.62)],
     # escadaria -> beco
     [P(-0.75, 4.0, stairs_z(4.0) + 1.62), P(-0.6, 7.5, stairs_z(7.5) + 1.62), P(-0.4, 10.8, stairs_z(10.8) + 1.62), P(-0.3, 13.2, L + 0.18 + 1.62), P(-0.8, 14.0, L + 0.18 + 1.62), P(-2.1, 14.0, L + 0.18 + 1.62)],
     # beco -> laje

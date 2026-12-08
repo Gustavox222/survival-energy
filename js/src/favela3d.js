@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
-const VERSION = '20261207b';   // the model's ?v= (favela.glb and favela.json): change it only when they change
+const VERSION = '20261207d';   // the model's ?v= (favela.glb and favela.json): change it only when they change
 const root = document.documentElement;
 // the stage is the hero <section>: it holds the poster (picture.hero__poster) and the canvas, both background
 // layers, one shown at a time: the canvas stays hidden until the first frame is drawn, then the poster hides
@@ -152,13 +152,14 @@ function init() {
   }
   // a click while the camera is still moving hurries the move along (speed), and leaving the tour drops the move where
   // it is (dropTweens: the camera stays put, the waiting promise settles)
-  let speed = 1;
-  function dropTweens() { const all = tweens; tweens = []; speed = 1; all.forEach((tw) => tw.res()); }
+  let speed = 1, speedNow = 1;     // speed: the pace asked for; speedNow eases towards it, so a hurry never jolts
+  function dropTweens() { const all = tweens; tweens = []; speed = speedNow = 1; all.forEach((tw) => tw.res()); }
   function stepTweens(dt) {
-    if (!tweens.length) { speed = 1; return; }
+    if (!tweens.length) { speed = speedNow = 1; return; }
+    speedNow += (speed - speedNow) * Math.min(1, dt * 2.5);
     const done = [];
     for (const tw of tweens) {
-      tw.t = Math.min(1, tw.t + (dt * speed) / tw.dur);
+      tw.t = Math.min(1, tw.t + (dt * speedNow) / tw.dur);
       tw.fn(tw.e(tw.t), tw.t);
       if (tw.t >= 1) done.push(tw);
     }
@@ -312,6 +313,7 @@ function init() {
     });
     set('Posters', (m) => { m.emissive = C('#ffffff'); m.emissiveMap = m.map; m.emissiveIntensity = 0.12; });
     set('Windows', (m) => { m.emissiveIntensity = 0.85; m.roughness = 0.3; });
+    for (const n of ['Windows', 'Sign']) set(n, (m) => { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; });
     set('Sign', (m) => { m.emissiveIntensity = 1.5; });
     set('Glow', (m) => { m.emissive = C('#ffd9a0'); m.emissiveIntensity = 6; });
     set('Wire', (m) => { m.color = C('#151515'); });
@@ -608,11 +610,18 @@ function init() {
     });
   }
 
-  // walk along the path between two neighbouring stops
-  function walk(from, to, dur) {
-    const fwd = to > from;
-    const pts = D.paths[Math.min(from, to)].map(V);
-    if (!fwd) pts.reverse();
+  // walk from one stop to another along the paths between them, as one curve: no halt at the stops in between.
+  // The camera looks at a point a few metres down the path (not along its tangent), so corners and the stairs
+  // turn the view gently; it eases from the old view into the walk and from the walk into the new stop's view.
+  function walk(from, to) {
+    const fwd = to > from, step = fwd ? 1 : -1;
+    const pts = [];
+    for (let j = from; j !== to; j += step) {
+      const seg = D.paths[Math.min(j, j + step)].map(V);
+      if (!fwd) seg.reverse();
+      if (pts.length) seg.shift();          // the stop point the two paths share
+      pts.push(...seg);
+    }
     const P = stopPose(D.stops[to]);
     pts[0].copy(cam.pos); pts[pts.length - 1].copy(P.c);
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
@@ -620,14 +629,16 @@ function init() {
     const dB = P.d;
     off.yaw = off.pitch = off.yawT = off.pitchT = 0;
     const len = curve.getLength();
-    const d = dur != null ? dur : clamp(len / 3.4, 2.6, 7.5);
+    const d = clamp(len / 3.2, 3.2, 8.5);
+    const ahead = Math.min(0.3, 3.2 / len);
+    const look = new THREE.Vector3(), aim = new THREE.Vector3();
     return tween(d, (k) => {
       curve.getPointAt(k, cam.pos);
-      curve.getTangentAt(Math.min(0.999, Math.max(0.001, k)), tmp3);
-      tmp3.y *= 0.45; tmp3.normalize();
-      cam.dir.copy(dA).lerp(tmp3, smooth(0.0, 0.2, k)).normalize();
-      cam.dir.lerp(dB, smooth(0.72, 1.0, k)).normalize();
-      cam.pos.y += Math.sin(k * len * 2.2) * 0.025 * Math.sin(Math.PI * k);   // footsteps
+      curve.getPointAt(Math.min(1, k + ahead), look);
+      aim.subVectors(look, cam.pos); aim.y *= 0.5;
+      if (aim.lengthSq() < 0.09) aim.copy(dB); else aim.normalize();
+      cam.dir.copy(dA).lerp(aim, smooth(0.0, 0.35, k)).normalize();
+      cam.dir.lerp(dB, smooth(0.5, 1.0, k)).normalize();
     }, ease.sine);
   }
 
@@ -637,7 +648,7 @@ function init() {
     if (i >= D.stops.length) { exitTour(); return; }
     // asked while the camera moves: the panel shows the new stop at once, the move hurries, and the camera goes on
     // to it when it arrives
-    if (busy) { if (i !== aim) { queued = i; aim = i; setUi(i); } speed = 2.5; return; }
+    if (busy) { if (i !== aim) { queued = i; aim = i; setUi(i); } speed = 2; return; }
     if (i === stopIdx) return;
     busy = true; aim = i;
     const g = gen;
@@ -647,9 +658,7 @@ function init() {
     if (reduce) {
       await fade(() => { if (g !== gen) return; const P = stopPose(D.stops[i]); cam.pos.copy(P.c); cam.dir.copy(P.d); off.yaw = off.pitch = off.yawT = off.pitchT = 0; });
     } else {
-      const step = i > stopIdx ? 1 : -1;
-      const hops = Math.abs(i - stopIdx);
-      for (let j = stopIdx; j !== i && g === gen; j += step) await walk(j, j + step, hops > 1 ? 2.4 : null);
+      await walk(stopIdx, i);
     }
     busy = false;
     if (g !== gen) return;               // the tour was left mid-move
